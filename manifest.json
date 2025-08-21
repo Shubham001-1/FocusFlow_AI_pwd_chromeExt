@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "FocusFlow",
+  "version": "1.0",
+  "permissions": ["tabs", "storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "profileCard.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+     "type": "module"
+  },
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+  ,
+  "web_accessible_resources": [{
+  "resources": ["lib/chart1.min.js","assets/nonrel_video.mp4"],
+  "matches": ["<all_urls>"]
+}]
+
+}
