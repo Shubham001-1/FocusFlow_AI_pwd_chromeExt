@@ -37,10 +37,7 @@ FocusFlow is an intelligent, AI-powered Chrome extension designed to keep you on
 - `popup.html`, `popup.css`, `popup.js`: The UI and logic for the extension's popup dashboard.
 - `utils/`: Helper functions including `AI_integ.js` (for calling the Gemini API) and `common.js` (for URL normalization).
 
-## Notes & Future Enhancements
 
-- **API Key Security:** Currently, the Gemini API key is stored directly in the `AI_integ.js` file. For production, it's highly recommended to handle API calls through a secure backend server to avoid exposing the key.
-- **Performance:** Caching AI responses reduces unnecessary API calls, but could be further optimized with robust local storage management.
 
 ## License
 
