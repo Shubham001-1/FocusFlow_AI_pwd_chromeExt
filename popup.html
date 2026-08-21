@@ -1,120 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FocusFlow Report</title>
- 
-  <style>
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 15px;
-  background: #f9f9f9;
-  color: #333;
-  width: 350px;
-}
 
-.container {
-  text-align: center;
-}
-
-h1 {
-  margin-bottom: 5px;
-}
-
-#total-time {
-  color: #666;
-  margin-bottom: 20px;
-}
-
-ul {
-  list-style: none;
-  padding: 0;
-}
-
-li {
-  padding: 6px;
-  background: white;
-  margin-bottom: 5px;
-  border-radius: 6px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-}
-.relevant {
-  background-color: #4CAF50;
-}
-.non_relevant{
-  background-color:#F44336 ;
-}
-#ip {
-  width: 90%;
-  padding: 12px 15px;
-  margin: 10px 0;
-  font-size: 14px;
-  border: 2px solid #e0e0e0;
-  border-radius: 12px;
-  outline: none;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-#ip:focus {
-  border-color: #4CAF50;
-  box-shadow: 0 4px 8px rgba(76, 175, 80, 0.2);
-}
-
-button {
-  display: inline-block;
-  width: 95%;
-  padding: 12px 0;
-  margin-top: 10px;
-  background: linear-gradient(90deg, #4CAF50, #2e7d32);
-  color: white;
-  font-size: 15px;
-  font-weight: 600;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
-}
-
-button:hover {
-  background: linear-gradient(90deg, #45a049, #1b5e20);
-  transform: translateY(-2px);
-}
-
-button:active {
-  transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-.hidden{
-  display: none;
-}
-
-</style>
-
+  <link rel="stylesheet" href="popup.css">
 </head>
+
 <body>
   <div class="container">
     <h1>FocusFlow</h1>
     <h2 id="total-time">Loading...</h2>
-   <div id="IP_area">
-    <input id="ip" placeholder="Today's Focus area">
-    <button id="sumbit">Focus</button>
-   </div>
-   <div id="Data_area">
-   <div id="emptydata">NO Data to show, Start browsing</div>
-<div id="focus" style="font-weight: bold; margin-bottom: 10px;"></div>
-    <canvas id="focusChart" width="150" height="150"></canvas>
-    <h3>Top 5 Sites</h3>
-    <ul id="site-list"></ul>
-    <button id="clear">clear data</button>
-    <button id="Reset">Reset topic</button>
+    <div id="IP_area">
+      <input id="ip" placeholder="Today's Focus area">
+      <button id="sumbit">Focus</button>
+    </div>
+    <div id="Data_area">
+      <div id="emptydata">NO Data to show, Start browsing</div>
+      <div id="focus" style="font-weight: bold; margin-bottom: 10px;"></div>
+      <canvas id="focusChart" width="150" height="150"></canvas>
+      <h3>Top 5 Sites</h3>
+      <ul id="site-list"></ul>
+      <button id="clear">clear data</button>
+      <button id="Reset">Reset topic</button>
+    </div>
   </div>
-  </div>
-    <script src="lib/chart1.min.js"></script>
-   
+  <script src="lib/chart1.min.js"></script>
+
   <script type="module" src="popup.js"></script>
 </body>
+
 </html>

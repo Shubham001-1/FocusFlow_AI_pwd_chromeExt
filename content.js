@@ -14,30 +14,43 @@ chrome.runtime.sendMessage({
 });
 
 // for SPAs 
-  new MutationObserver(() => {
-    const currentURL = location.href;
-    if (currentURL !== lastURL) {
-       console.log(currentURL)
-       console.log(lastURL)
-      lastURL = currentURL;
-      chrome.runtime.sendMessage({
-        type: "url-changed",
-        url: currentURL,
-        title: document.title,
-      });
-    }
-  }).observe(document, { subtree: true, childList: true });
-
-  
+  // Override history.pushState
   const pushState = history.pushState;
   history.pushState = function () {
     pushState.apply(history, arguments);
+    lastURL = location.href; 
     chrome.runtime.sendMessage({ type: "url-changed", url: location.href, title: document.title });
   };
-  window.addEventListener("popstate", () => {
+
+  // Technique 2: Override history.replaceState (YouTube autoplay, Twitter/X scroll)
+  const replaceState = history.replaceState;
+  history.replaceState = function () {
+    replaceState.apply(history, arguments);
+    lastURL = location.href;
     chrome.runtime.sendMessage({ type: "url-changed", url: location.href, title: document.title });
-  })
-  ;
+  };
+
+  // Back/Forward button
+  window.addEventListener("popstate", () => {
+    lastURL = location.href; // keep lastURL in sync
+    chrome.runtime.sendMessage({ type: "url-changed", url: location.href, title: document.title });
+  });
+
+  // Fallback: watch <title> for SPAs 
+  const titleEl = document.querySelector('title');
+  if (titleEl) {
+    new MutationObserver(() => {
+      const currentURL = location.href;
+      if (currentURL !== lastURL) {
+        lastURL = currentURL;
+        chrome.runtime.sendMessage({
+          type: "url-changed",
+          url: currentURL,
+          title: document.title,
+        });
+      }
+    }).observe(titleEl, { childList: true });
+  }
 
 chrome.runtime.onMessage.addListener(async (msg)=>{
   
